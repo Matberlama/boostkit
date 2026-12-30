@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BOOSTKIT - Business Tools</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:white;font-family:Arial,sans-serif}
+header{padding:22px;text-align:center;background:#151d35}
+.logo{font-size:30px;font-weight:bold;color:#61dfd5}
+main{max-width:850px;margin:auto;padding:25px}
+h1{font-size:38px}
+p{color:#b8c2dc;line-height:1.6}
+.card{background:#172440;border:1px solid #354263;border-radius:16px;padding:22px;margin:18px 0}
+input,select{width:100%;padding:14px;margin:9px 0;background:#0b1327;color:white;border:1px solid #455477;border-radius:9px}
+button{background:#8170ff;color:white;border:0;padding:14px;border-radius:9px;font-weight:bold;cursor:pointer;margin-top:12px}
+#result{white-space:pre-wrap;background:#0b1327;padding:17px;border-radius:10px;min-height:120px;color:#dce7ff}
+footer{text-align:center;padding:30px;color:#9daac5}
+</style>
+</head>
+<body>
+<header><div class="logo">BOOSTKIT 🚀</div>
+<p>Les outils pour développer ton business.</p></header>
+<main>
+<h1>Transforme tes idées en business.</h1>
+<p>Découvre des outils gratuits pour développer ton activité, créer du contenu et trouver de nouvelles idées.</p>
+
+<div class="card">
+<h2>🤖 Générateur intelligent</h2>
+<p>Choisis ton assistant :</p>
+<select id="type">
+<option value="ideas">Idées de contenu</option>
+<option value="social">Publication réseaux sociaux</option>
+<option value="product">Description produit</option>
+<option value="planning">Planning de contenu</option>
+<option value="business">Idées de business</option>
+</select>
+
+<p>Ton activité ou ton sujet :</p>
+<input id="subject" placeholder="Exemple : boutique de vêtements">
+
+<p>Ton public :</p>
+<input id="audience" placeholder="Exemple : jeunes adultes">
+
+<button onclick="generate()">GÉNÉRER ✨</button>
+
+<h3>Ton résultat :</h3>
+<div id="result">Ton résultat apparaîtra ici.</div>
+<button onclick="copyText()">COPIER LE TEXTE</button>
+</div>
+
+<div class="card">
+<h2>💡 Nos outils</h2>
+<p>• Générateur d'idées</p>
+<p>• Créateur de publications</p>
+<p>• Descriptions commerciales</p>
+<p>• Planning éditorial</p>
+<p>• Idées de business</p>
+</div>
+
+<div class="card">
+<h2>⭐ BOOSTKIT PREMIUM</h2>
+<p>À venir : outils avancés, modèles exclusifs et fonctionnalités supplémentaires.</p>
+<p>Version actuelle : entièrement gratuite.</p>
+</div>
+</main>
+<footer>© 2026 BOOSTKIT - Tous droits réservés</footer>
+
+<script>
+function generate(){
+let s=document.getElementById("subject").value.trim();
+let a=document.getElementById("audience").value.trim()||"ton public";
+let t=document.getElementById("type").value;
+if(!s){document.getElementById("result").textContent="Entre d'abord ton sujet.";return;}
+let r="";
+if(t==="ideas"){
+r="10 idées de contenu sur "+s+":\n\n";
+r+="1. Présenter ton activité.\n";
+r+="2. Partager 3 conseils.\n";
+r+="3. Répondre aux questions fréquentes.\n";
+r+="4. Montrer les coulisses.\n";
+r+="5. Présenter une nouveauté.\n";
+r+="6. Faire une comparaison.\n";
+r+="7. Partager une expérience.\n";
+r+="8. Présenter un outil.\n";
+r+="9. Poser une question à "+a+".\n";
+r+="10. Faire un bilan.";
+}
+if(t==="social"){
+r="ACCROCHE\nDécouvre notre univers autour de "+s+" !\n\n";
+r+="MESSAGE\nVoici quelques informations utiles pour "+a+". Présente ici ton conseil ou ton actualité.\n\n";
+r+="APPEL À L'ACTION\nPartage ton avis en commentaire !";
+}
+if(t==="product"){
+r="DESCRIPTION PRODUIT\n\n";
+r+="Nom : "+s+"\n";
+r+="Public : "+a+"\n\n";
+r+="Présentation : Découvrez notre produit et ses avantages.\n";
+r+="Ajoute ici ses caractéristiques réelles, son prix et ses conditions.";
+}
+if(t==="planning"){
+r="PLANNING SUR 7 JOURS\n\n";
+r+="Lundi : conseil sur "+s+"\n";
+r+="Mardi : présentation de ton activité\n";
+r+="Mercredi : coulisses\n";
+r+="Jeudi : question fréquente\n";
+r+="Vendredi : nouveauté\n";
+r+="Samedi : échange avec "+a+"\n";
+r+="Dimanche : bilan de la semaine";
+}
+if(t==="business"){
+r="5 PISTES DE BUSINESS AUTOUR DE "+s+"\n\n";
+r+="1. Créer une bibliothèque de ressources.\n";
+r+="2. Vendre des modèles numériques originaux.\n";
+r+="3. Développer un outil spécialisé.\n";
+r+="4. Créer une newsletter.\n";
+r+="5. Proposer un service adapté à "+a+".\n\n";
+r+="Étudie les besoins et la concurrence avant de choisir.";
+}
+document.getElementById("result").textContent=r;
+}
+function copyText(){
+let t=document.getElementById("result").textContent;
+if(navigator.clipboard){
+navigator.clipboard.writeText(t).then(()=>alert("Texte copié !"));
+}else{alert("Sélectionne le texte pour le copier.");}
+}
+</script>
+</body>
+</html>
