@@ -1,131 +1,114 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BOOSTKIT - Business Tools</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d1c">
+<title>BOOSTKIT — Studio IA</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#0b1020;color:white;font-family:Arial,sans-serif}
-header{padding:22px;text-align:center;background:#151d35}
-.logo{font-size:30px;font-weight:bold;color:#61dfd5}
-main{max-width:850px;margin:auto;padding:25px}
-h1{font-size:38px}
-p{color:#b8c2dc;line-height:1.6}
-.card{background:#172440;border:1px solid #354263;border-radius:16px;padding:22px;margin:18px 0}
-input,select{width:100%;padding:14px;margin:9px 0;background:#0b1327;color:white;border:1px solid #455477;border-radius:9px}
-button{background:#8170ff;color:white;border:0;padding:14px;border-radius:9px;font-weight:bold;cursor:pointer;margin-top:12px}
-#result{white-space:pre-wrap;background:#0b1327;padding:17px;border-radius:10px;min-height:120px;color:#dce7ff}
-footer{text-align:center;padding:30px;color:#9daac5}
+:root{--bg:#090d1c;--panel:#121a30;--panel2:#182441;--line:#2a385d;--text:#f4f7ff;--muted:#a9b5d1;--cyan:#5eead4;--purple:#9b8cff;--pink:#ff8bc7}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1b2450 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#090d1ceF;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+nav{max-width:1120px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:900;font-size:23px;letter-spacing:.5px}.brand span{color:var(--cyan)}
+.badge{font-size:12px;border:1px solid #53618a;padding:4px 9px;border-radius:20px;color:var(--muted)}
+button,select,input,textarea{font:inherit}button{border:0;border-radius:11px;padding:11px 15px;background:linear-gradient(100deg,var(--purple),#6c8cff);color:white;font-weight:750;cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}.secondary{background:#202d4d;border:1px solid var(--line)}.premiumBtn{background:linear-gradient(100deg,#d977b9,#886cff)}
+main{max-width:1120px;margin:34px auto;padding:0 20px}.hero{padding:35px 0 25px}.eyebrow{color:var(--cyan);font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:12px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.04;margin:12px 0}h1 em{font-style:normal;color:var(--cyan)}.lead{color:var(--muted);max-width:690px;font-size:18px}
+.layout{display:grid;grid-template-columns:260px 1fr;gap:20px;margin-top:22px}.card{background:linear-gradient(160deg,#17223d,#10182c);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 15px 40px #0002}
+.tools{display:grid;gap:9px}.tool{width:100%;text-align:left;background:#131f39;border:1px solid transparent;color:#dce6ff}.tool.active{border-color:var(--cyan);background:#193149}
+label{display:block;color:#dce6ff;font-size:14px;font-weight:700;margin:14px 0 6px}
+input,textarea,select{width:100%;border:1px solid #354568;border-radius:10px;padding:12px;background:#0b1326;color:var(--text);outline:none}
+textarea{min-height:110px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:var(--cyan)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}.result{white-space:pre-wrap;min-height:170px;background:#0a1224;border:1px solid var(--line);padding:16px;border-radius:12px;color:#e5edff}
+.status{color:var(--muted);font-size:13px;margin-top:10px}.status.ok{color:var(--cyan)}.status.err{color:#ff9eae}
+.premium{margin-top:22px;border-color:#805fbd;background:linear-gradient(120deg,#241a43,#121a30)}
+.premiumGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.feature{padding:12px;background:#0c1428;border:1px solid #443568;border-radius:12px}
+footer{max-width:1120px;margin:35px auto;padding:20px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+.small{font-size:13px;color:var(--muted)}.hidden{display:none!important}.topActions{display:flex;gap:8px;align-items:center}
+dialog{background:#121a30;color:var(--text);border:1px solid var(--line);border-radius:16px;max-width:520px;width:calc(100% - 28px);padding:22px}dialog::backdrop{background:#000a}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.tool{font-size:13px;padding:10px}.premiumGrid{grid-template-columns:1fr}.hero{padding-top:25px}nav{padding:12px}}
 </style>
 </head>
 <body>
-<header><div class="logo">BOOSTKIT 🚀</div>
-<p>Les outils pour développer ton business.</p></header>
+<header><nav><div class="brand">BOOST<span>KIT</span> ✦</div><div class="topActions"><span class="badge" id="planBadge">OFFRE GRATUITE</span><button class="secondary" id="settingsBtn">⚙ Réglages</button></div></nav></header>
 <main>
-<h1>Transforme tes idées en business.</h1>
-<p>Découvre des outils gratuits pour développer ton activité, créer du contenu et trouver de nouvelles idées.</p>
-
-<div class="card">
-<h2>🤖 Générateur intelligent</h2>
-<p>Choisis ton assistant :</p>
-<select id="type">
-<option value="ideas">Idées de contenu</option>
-<option value="social">Publication réseaux sociaux</option>
-<option value="product">Description produit</option>
-<option value="planning">Planning de contenu</option>
-<option value="business">Idées de business</option>
-</select>
-
-<p>Ton activité ou ton sujet :</p>
-<input id="subject" placeholder="Exemple : boutique de vêtements">
-
-<p>Ton public :</p>
-<input id="audience" placeholder="Exemple : jeunes adultes">
-
-<button onclick="generate()">GÉNÉRER ✨</button>
-
-<h3>Ton résultat :</h3>
-<div id="result">Ton résultat apparaîtra ici.</div>
-<button onclick="copyText()">COPIER LE TEXTE</button>
+<section class="hero"><div class="eyebrow">Ton studio de création IA</div><h1>Des idées. Du contenu.<br><em>Du mouvement.</em></h1><p class="lead">Un espace simple pour préparer tes contenus, descriptions et projets. Choisis un outil et demande à l'assistant IA de t'aider.</p></section>
+<div class="layout">
+<aside class="card"><h3>🧰 Les outils</h3><div class="tools" id="tools">
+<button class="tool active" data-tool="ideas">💡 Idées de contenu</button>
+<button class="tool" data-tool="social">📣 Publication</button>
+<button class="tool" data-tool="product">🛍 Description produit</button>
+<button class="tool" data-tool="plan">🗓 Planning 7 jours</button>
+<button class="tool" data-tool="business">🚀 Idée de business</button>
+<button class="tool" data-tool="chat">💬 Assistant libre</button>
+</div><p class="small">Les réponses IA nécessitent un serveur configuré. Sans serveur, le mode démonstration reste disponible.</p></aside>
+<section class="card">
+<h2 id="toolTitle">💡 Idées de contenu</h2><p class="small" id="toolHelp">Trouve des idées adaptées à ton sujet et à ton public.</p>
+<label for="subject">Sujet / activité</label><input id="subject" maxlength="180" placeholder="Ex. : une chaîne gaming, une boutique de créations…">
+<label for="audience">Public visé (facultatif)</label><input id="audience" maxlength="120" placeholder="Ex. : débutants, passionnés…">
+<label for="details">Précisions</label><textarea id="details" maxlength="1200" placeholder="Explique ce que tu veux obtenir, le ton souhaité ou les contraintes…"></textarea>
+<div class="actions"><button id="generateBtn">✨ Générer avec l'IA</button><button class="secondary" id="demoBtn">Tester la démo</button></div>
+<p class="status" id="status" aria-live="polite">Démo prête. Configure le serveur dans Réglages pour activer l'IA.</p>
+<hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+<h3>Ton résultat</h3><div class="result" id="result">Ton contenu apparaîtra ici. Tu pourras ensuite le copier.</div>
+<div class="actions"><button class="secondary" id="copyBtn">Copier</button><button class="secondary" id="saveBtn">Enregistrer sur cet appareil</button></div>
+<p class="small" id="saveStatus">Les éléments enregistrés restent dans ce navigateur.</p>
+</section>
 </div>
-
-<div class="card">
-<h2>💡 Nos outils</h2>
-<p>• Générateur d'idées</p>
-<p>• Créateur de publications</p>
-<p>• Descriptions commerciales</p>
-<p>• Planning éditorial</p>
-<p>• Idées de business</p>
+<section class="card premium">
+<div class="eyebrow">BOOSTKIT PLUS · aperçu</div><h2>⭐ Une expérience avancée</h2><p class="small">Les fonctions Premium sont présentées ici en aperçu. Aucun paiement ni abonnement n'est activé dans cette version.</p>
+<div class="premiumGrid">
+<div class="feature"><b>✨ Prompts avancés</b><p class="small">Demandes plus détaillées et résultats structurés.</p></div>
+<div class="feature"><b>📚 Bibliothèque</b><p class="small">Retrouver les créations enregistrées sur l'appareil.</p></div>
+<div class="feature"><b>🧠 Assistant spécialisé</b><p class="small">Un assistant orienté contenu et organisation.</p></div>
 </div>
-
-<div class="card">
-<h2>⭐ BOOSTKIT PREMIUM</h2>
-<p>À venir : outils avancés, modèles exclusifs et fonctionnalités supplémentaires.</p>
-<p>Version actuelle : entièrement gratuite.</p>
-</div>
+<div class="actions"><button class="premiumBtn" id="premiumBtn">Découvrir le mode aperçu</button><button class="secondary" id="libraryBtn">Voir mes créations</button></div>
+<p class="status" id="premiumStatus">Mode aperçu : les options payantes ne sont pas proposées ni facturées.</p>
+</section>
 </main>
-<footer>© 2026 BOOSTKIT - Tous droits réservés</footer>
-
+<footer>© BOOSTKIT · Version 3 · Protège tes données : n'entre pas de mot de passe ni d'information personnelle sensible.</footer>
+<dialog id="settings">
+<h2>⚙ Connexion IA</h2><p class="small">Colle ici l'adresse de ton serveur sécurisé (Cloudflare Worker). Ne colle jamais ta clé API dans cette page.</p>
+<label for="apiUrl">Adresse du serveur</label><input id="apiUrl" placeholder="https://ton-serveur.workers.dev">
+<div class="actions"><button id="saveSettings">Enregistrer</button><button class="secondary" id="closeSettings">Fermer</button></div>
+<p class="small">La clé OpenAI doit rester côté serveur, dans un secret nommé OPENAI_API_KEY.</p>
+</dialog>
 <script>
-function generate(){
-let s=document.getElementById("subject").value.trim();
-let a=document.getElementById("audience").value.trim()||"ton public";
-let t=document.getElementById("type").value;
-if(!s){document.getElementById("result").textContent="Entre d'abord ton sujet.";return;}
-let r="";
-if(t==="ideas"){
-r="10 idées de contenu sur "+s+":\n\n";
-r+="1. Présenter ton activité.\n";
-r+="2. Partager 3 conseils.\n";
-r+="3. Répondre aux questions fréquentes.\n";
-r+="4. Montrer les coulisses.\n";
-r+="5. Présenter une nouveauté.\n";
-r+="6. Faire une comparaison.\n";
-r+="7. Partager une expérience.\n";
-r+="8. Présenter un outil.\n";
-r+="9. Poser une question à "+a+".\n";
-r+="10. Faire un bilan.";
-}
-if(t==="social"){
-r="ACCROCHE\nDécouvre notre univers autour de "+s+" !\n\n";
-r+="MESSAGE\nVoici quelques informations utiles pour "+a+". Présente ici ton conseil ou ton actualité.\n\n";
-r+="APPEL À L'ACTION\nPartage ton avis en commentaire !";
-}
-if(t==="product"){
-r="DESCRIPTION PRODUIT\n\n";
-r+="Nom : "+s+"\n";
-r+="Public : "+a+"\n\n";
-r+="Présentation : Découvrez notre produit et ses avantages.\n";
-r+="Ajoute ici ses caractéristiques réelles, son prix et ses conditions.";
-}
-if(t==="planning"){
-r="PLANNING SUR 7 JOURS\n\n";
-r+="Lundi : conseil sur "+s+"\n";
-r+="Mardi : présentation de ton activité\n";
-r+="Mercredi : coulisses\n";
-r+="Jeudi : question fréquente\n";
-r+="Vendredi : nouveauté\n";
-r+="Samedi : échange avec "+a+"\n";
-r+="Dimanche : bilan de la semaine";
-}
-if(t==="business"){
-r="5 PISTES DE BUSINESS AUTOUR DE "+s+"\n\n";
-r+="1. Créer une bibliothèque de ressources.\n";
-r+="2. Vendre des modèles numériques originaux.\n";
-r+="3. Développer un outil spécialisé.\n";
-r+="4. Créer une newsletter.\n";
-r+="5. Proposer un service adapté à "+a+".\n\n";
-r+="Étudie les besoins et la concurrence avant de choisir.";
-}
-document.getElementById("result").textContent=r;
-}
-function copyText(){
-let t=document.getElementById("result").textContent;
-if(navigator.clipboard){
-navigator.clipboard.writeText(t).then(()=>alert("Texte copié !"));
-}else{alert("Sélectionne le texte pour le copier.");}
-}
+const configKey='boostkit_api_url_v3';
+const tools={
+ ideas:{title:'💡 Idées de contenu',help:'Trouve des idées adaptées à ton sujet et à ton public.',instruction:'Propose 10 idées de contenu originales, adaptées au sujet et au public. Pour chaque idée, donne un titre et une courte explication.'},
+ social:{title:'📣 Publication',help:'Prépare une publication claire et engageante.',instruction:'Rédige une publication pour les réseaux sociaux avec une accroche, un texte naturel et un appel à l’action. N’invente pas de faits sur le produit.'},
+ product:{title:'🛍 Description produit',help:'Présente un produit sans inventer ses caractéristiques.',instruction:'Rédige une description produit convaincante mais honnête. Si des caractéristiques manquent, indique les informations à compléter au lieu de les inventer.'},
+ plan:{title:'🗓 Planning 7 jours',help:'Organise une semaine de contenu réaliste.',instruction:'Crée un planning de contenu sur 7 jours sous forme de tableau texte : jour, idée, format et objectif.'},
+ business:{title:'🚀 Idée de business',help:'Explore une idée de projet et ses premières étapes.',instruction:'Propose 3 pistes de projet réalistes, leurs utilisateurs potentiels, les coûts à vérifier, les risques et une première étape sans dépense. Ne garantis aucun revenu.'},
+ chat:{title:'💬 Assistant libre',help:'Pose une question ou demande de l’aide pour ton projet.',instruction:'Aide l’utilisateur avec des conseils clairs, prudents et concrets.'}
+};
+let selected='ideas';
+document.querySelectorAll('.tool').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tool').forEach(x=>x.classList.remove('active'));b.classList.add('active');selected=b.dataset.tool;document.getElementById('toolTitle').textContent=tools[selected].title;document.getElementById('toolHelp').textContent=tools[selected].help;}));
+const $=id=>document.getElementById(id);
+function promptText(){const s=$('subject').value.trim(),a=$('audience').value.trim(),d=$('details').value.trim();return `${tools[selected].instruction}\nSujet/activité: ${s||'Non précisé'}\nPublic: ${a||'Non précisé'}\nPrécisions: ${d||'Aucune'}\nRéponds en français, avec une mise en forme lisible.`}
+function demo(){const s=$('subject').value.trim()||'mon projet';const a=$('audience').value.trim()||'mon public';const d=$('details').value.trim();const samples={
+ideas:`10 idées autour de ${s}\n\n1. Présenter le projet et son objectif.\n2. Partager trois conseils utiles.\n3. Répondre à une question fréquente de ${a}.\n4. Montrer les étapes de création.\n5. Faire une liste d'erreurs à éviter.\n6. Comparer deux approches.\n7. Présenter un outil utile.\n8. Raconter l'origine du projet.\n9. Demander l'avis de la communauté.\n10. Faire un bilan de la semaine.\n\nÀ personnaliser avec tes propres exemples.`,
+social:`ACCROCHE\nTu t'intéresses à ${s} ? Voici une idée à découvrir !\n\nMESSAGE\nPartage une astuce réellement utile à ${a}. Ajoute un exemple concret et explique pourquoi il peut aider.\n\nAPPEL À L'ACTION\nQuelle question aimerais-tu voir abordée ensuite ?`,
+product:`DESCRIPTION À COMPLÉTER\n\nNom : ${s}\nPublic : ${a}\n\nPrésentation : présente ici le produit avec des informations vérifiées.\n\nÀ ajouter avant publication : caractéristiques exactes, dimensions, prix, conditions et limites.`,
+plan:`PLANNING DE 7 JOURS — ${s}\n\nLundi : présenter le projet.\nMardi : partager un conseil.\nMercredi : montrer les coulisses.\nJeudi : répondre à une question.\nVendredi : publier une nouveauté.\nSamedi : demander un avis.\nDimanche : faire le bilan et préparer la suite.\n\nAdapte le rythme à ton temps disponible.`,
+business:`PISTES À EXPLORER AUTOUR DE ${s}\n\n1. Une bibliothèque de ressources utiles.\n2. Des modèles numériques originaux.\n3. Un petit outil spécialisé.\n\nPour chaque piste : interroge quelques utilisateurs potentiels, vérifie les alternatives et estime les coûts avant de te lancer. Aucun revenu n'est garanti.`,
+chat:`Mode démonstration BOOSTKIT\n\nSujet : ${s}\nPublic : ${a}\n\n${d||'Ajoute des précisions pour obtenir une réponse plus ciblée.'}\n\nCette réponse est un exemple local. Configure le serveur IA pour obtenir une réponse générée par un modèle.`
+};$('result').textContent=samples[selected];$('status').textContent='Démo locale affichée — aucune requête IA ni aucun frais.';$('status').className='status ok';}
+$('demoBtn').addEventListener('click',demo);
+$('generateBtn').addEventListener('click',async()=>{const url=localStorage.getItem(configKey);if(!url){$('status').textContent='Serveur non configuré. Utilise Réglages ou teste la démo.';$('status').className='status err';return;}if(!$('subject').value.trim()&&selected!=='chat'){$('status').textContent='Ajoute un sujet avant de générer.';$('status').className='status err';return;}
+const btn=$('generateBtn');btn.disabled=true;btn.textContent='Génération…';$('status').textContent='Connexion au serveur IA…';$('status').className='status';
+try{const r=await fetch(url.replace(/\/$/,'')+'/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:promptText(),tier:'free'})});const data=await r.json();if(!r.ok)throw new Error(data.error||'Erreur du serveur');$('result').textContent=data.text||'Aucune réponse reçue.';$('status').textContent='Réponse générée par IA.';$('status').className='status ok';}
+catch(e){$('status').textContent='Connexion impossible : '+e.message;$('status').className='status err';}
+finally{btn.disabled=false;btn.textContent='✨ Générer avec l’IA';}});
+$('copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('result').textContent);$('status').textContent='Résultat copié.';$('status').className='status ok';}catch{$('status').textContent='Copie indisponible sur ce navigateur.';}});
+$('saveBtn').addEventListener('click',()=>{const list=JSON.parse(localStorage.getItem('boostkit_saved_v3')||'[]');list.unshift({date:new Date().toLocaleString('fr-FR'),tool:tools[selected].title,text:$('result').textContent});localStorage.setItem('boostkit_saved_v3',JSON.stringify(list.slice(0,30)));$('saveStatus').textContent='Création enregistrée sur cet appareil.';});
+$('libraryBtn').addEventListener('click',()=>{const list=JSON.parse(localStorage.getItem('boostkit_saved_v3')||'[]');$('result').textContent=list.length?list.map((x,i)=>`[${i+1}] ${x.date} — ${x.tool}\n${x.text}`).join('\n\n----------------\n\n'):'Aucune création enregistrée pour le moment.';});
+$('premiumBtn').addEventListener('click',()=>{$('premiumStatus').textContent='Aperçu Premium activé pour cette session : explore les outils et sauvegarde tes résultats. Ce bouton ne crée pas de compte, ne débloque pas de service payant et ne déclenche aucun paiement.';$('premiumStatus').className='status ok';$('planBadge').textContent='APERÇU';});
+$('settingsBtn').addEventListener('click',()=>{$('apiUrl').value=localStorage.getItem(configKey)||'';$('settings').showModal();});
+$('closeSettings').addEventListener('click',()=>$('settings').close());
+$('saveSettings').addEventListener('click',()=>{const v=$('apiUrl').value.trim();if(v&&!/^https:\/\/[^ ]+/.test(v)){alert('Entre une adresse HTTPS valide.');return;}localStorage.setItem(configKey,v);$('settings').close();$('status').textContent=v?'Adresse du serveur enregistrée.':'Adresse du serveur effacée.';});
 </script>
-</body>
-</html>
+</body></html>
